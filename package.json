@@ -1,12 +1,28 @@
 {
-  "name": "scaffold",
+  "name": "wakeproof",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.4",
+    "expo-audio": "~58.0.12",
+    "expo-camera": "~58.0.15",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
+    "expo-haptics": "~58.0.8",
+    "expo-image-picker": "~58.0.10",
+    "expo-keep-awake": "~58.0.4",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-notifications": "~58.1.12",
+    "expo-sensors": "~58.0.5",
     "expo-status-bar": "~58.0.6",
+    "expo-video": "~58.0.14",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
@@ -16,7 +32,9 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --ignoreConfig src/utils/mathGenerator.ts src/utils/memoryGenerator.ts src/utils/alarmTime.ts src/utils/photoMatcher.ts src/utils/soundSynthesizer.ts src/utils/defaults.ts --module commonjs --target es2022 --skipLibCheck --outDir .test-dist && node --test scripts/core.test.mjs"
   },
   "private": true
 }

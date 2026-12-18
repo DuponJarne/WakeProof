@@ -1,17 +1,26 @@
 {
   "expo": {
-    "name": "_scaffold",
-    "slug": "_scaffold",
+    "name": "WakeProof",
+    "slug": "wakeproof",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0D12",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wakeproof.alarm",
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "NSCameraUsageDescription": "WakeProof uses your camera for Photo Match and QR/Barcode wake-up missions.",
+        "NSPhotoLibraryUsageDescription": "WakeProof uses your photo library for reference photos and custom alarm backgrounds.",
+        "NSMicrophoneUsageDescription": "WakeProof configures audio playback for alarm sounds."
+      }
     },
     "android": {
+      "package": "com.wakeproof.alarm",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0D12",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +29,23 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "WakeProof uses your camera for Photo Match and QR/Barcode missions."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "WakeProof uses your photos/videos for reference photos or custom alarm backgrounds."
+        }
+      ],
+      "expo-notifications"
+    ]
   }
 }
